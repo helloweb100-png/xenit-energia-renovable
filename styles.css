@@ -73,7 +73,7 @@ h3{font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.2;font-weight:600;letter
 .hdr.hide{transform:translate(-50%,-140%)}
 .hdr-in{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:8px 10px 8px 16px;border-radius:999px;background:rgba(7,11,31,.62);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--f-title);font-weight:800;letter-spacing:.06em;color:#fff}
-.brand img{height:34px;width:auto;filter:brightness(0) invert(1)}
+.brand img{height:44px;width:auto;padding:4px;border-radius:12px;background:#fff}
 .nav{display:none}
 .hdr .btn-sm{display:none}
 .burger{width:46px;height:46px;border-radius:50%;display:grid;place-content:center;gap:6px;background:rgba(255,255,255,.08)}
@@ -159,26 +159,39 @@ h1{font-size:clamp(2.4rem,8.6vw,6.6rem);line-height:.98;font-weight:800;letter-s
 .ah-grid{display:grid;gap:28px;margin-top:40px;align-items:center}
 .recibo{position:relative;width:100%;max-width:420px;margin-inline:auto}
 .rc-card{display:grid;gap:18px}
-.rc-face{position:relative;display:flex;flex-direction:column;gap:12px;min-height:270px;padding:22px 22px 24px;border-radius:20px;background:#fff;border:1px solid rgba(31,45,88,.08);box-shadow:0 30px 60px -34px rgba(31,45,88,.45);overflow:clip}
-.rc-despues{background:var(--navy);border-color:transparent;color:var(--on-d)}
+.rc-face{position:relative;display:flex;flex-direction:column;gap:12px;padding:18px 16px 18px;border-radius:20px;background:#fff;border:1px solid rgba(31,45,88,.08);box-shadow:0 30px 60px -34px rgba(31,45,88,.45);overflow:clip}
 .rc-ej{align-self:flex-start;padding:4px 8px;border-radius:6px;background:rgba(31,45,88,.08);color:var(--blue);font-size:.6rem}
-.rc-despues .rc-ej{background:rgba(255,255,255,.14);color:var(--on-d)}
-.rc-top{display:flex;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1.5px dashed rgba(31,45,88,.25);color:var(--blue);font-size:.66rem}
-.rc-despues .rc-top{color:var(--on-dm);border-color:rgba(255,255,255,.25)}
-.rc-lines{display:grid;gap:8px}
-.rc-lines i{display:block;height:8px;border-radius:4px;background:rgba(31,45,88,.1)}
-.rc-lines i:nth-child(2){width:72%}.rc-lines i:nth-child(3){width:48%}
-.rc-despues .rc-lines i{background:rgba(255,255,255,.14)}
-.rc-lbl{margin-top:auto;color:var(--blue);font-size:.66rem}
-.rc-despues .rc-lbl{color:var(--on-dm)}
-.rc-num{font-family:var(--f-title);font-weight:800;font-size:clamp(3rem,9vw,4.4rem);line-height:1;letter-spacing:-.04em;color:var(--ink)}
-.rc-despues .rc-num{color:#fff}
+.rc-top{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:8px;background:var(--lime-d);color:#fff;font-size:.66rem}
+.rc-det{display:grid;gap:11px;color:var(--ink)}
+.rc-emi{font-family:var(--f-mono);font-size:.6rem;line-height:1.4;text-transform:uppercase;letter-spacing:.06em;color:var(--body)}
+.rc-det dl{margin:0;display:grid;gap:8px 12px}
+.rc-det dt{font-family:var(--f-mono);font-size:.6rem;line-height:1.3;text-transform:uppercase;letter-spacing:.06em;color:var(--blue)}
+.rc-det dd{margin:0;font-size:.76rem;font-weight:600;line-height:1.35;color:var(--ink);font-variant-numeric:tabular-nums}
+.rc-id{grid-template-columns:1fr 1fr}
+.rc-id .w2{grid-column:1/-1}
+.rc-lec{grid-template-columns:repeat(3,1fr);padding:9px 0;border-block:1.5px dashed rgba(31,45,88,.25)}
+.rc-lec>div{display:flex;flex-direction:column;gap:2px}
+.rc-lec dd{margin-top:auto}
+.rc-desg{gap:5px}
+.rc-desg div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.rc-desg dt{font-family:var(--f-body);font-size:.76rem;text-transform:none;letter-spacing:0;color:var(--body)}
+.rc-hist{display:grid;gap:6px}
+.rc-hist-t{font-family:var(--f-mono);font-size:.6rem;line-height:1.3;text-transform:uppercase;letter-spacing:.06em;color:var(--blue)}
+.rc-bars{display:flex;align-items:flex-end;gap:6px;height:36px;border-bottom:1.5px solid rgba(31,45,88,.25)}
+.rc-bars i{flex:1;border-radius:3px 3px 0 0;background:rgba(31,45,88,.16)}
+.rc-bars i:nth-child(1){height:70%}.rc-bars i:nth-child(2){height:62%}.rc-bars i:nth-child(3){height:80%}.rc-bars i:nth-child(4){height:92%}.rc-bars i:nth-child(5){height:84%}
+.rc-bars i:nth-child(6){height:100%;background:var(--navy)}
+.rc-despues .rc-bars i:nth-child(6){height:7%;background:var(--lime-d)}
+.rc-tot{display:flex;flex-direction:column;gap:2px;margin-top:auto;padding:11px 14px 13px;border-radius:12px;background:var(--bg2)}
+.rc-despues .rc-tot{background:rgba(134,224,75,.22)}
+.rc-lbl{color:var(--blue);font-size:.66rem}
+.rc-num{font-family:var(--f-title);font-weight:800;font-size:clamp(2.4rem,8vw,3.2rem);line-height:1;letter-spacing:-.04em;color:var(--ink)}
 .recibo .cap{margin-top:16px;text-align:center;line-height:1.5}
 /* El recibo gira de "antes" a "después" (solo con JS y sin "reducir movimiento"; si no, se ven los dos) */
 .recibo.flip{perspective:1200px}
-.recibo.flip .rc-card{display:block;position:relative;height:300px;transform-style:preserve-3d;animation:rcFlip 9s ease-in-out infinite;animation-play-state:paused}
+.recibo.flip .rc-card{display:grid;position:relative;transform-style:preserve-3d;animation:rcFlip 9s ease-in-out infinite;animation-play-state:paused}
 .recibo.flip.run .rc-card{animation-play-state:running}
-.recibo.flip .rc-face{position:absolute;inset:0;min-height:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.recibo.flip .rc-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .recibo.flip .rc-despues{transform:rotateY(180deg)}
 @keyframes rcFlip{0%,32%{transform:rotateY(0)}46%,82%{transform:rotateY(180deg)}96%,100%{transform:rotateY(360deg)}}
 .calc{padding:26px 24px;border-radius:24px;background:#fff;border:1px solid rgba(31,45,88,.08);box-shadow:0 30px 60px -34px rgba(31,45,88,.4)}
@@ -202,8 +215,8 @@ h1{font-size:clamp(2.4rem,8.6vw,6.6rem);line-height:.98;font-weight:800;letter-s
 .flow{margin-top:48px;position:relative}
 .flow-list{display:flex;flex-direction:column;align-items:flex-start;padding-left:6px}
 .fnode{display:grid;grid-template-columns:72px 1fr;column-gap:18px;align-items:center;position:relative}
-.fnode b{font-family:var(--f-title);font-size:1.05rem;color:var(--on-d);font-weight:600;grid-column:2;line-height:1.3}
-.fn-n{position:absolute;left:84px;top:-2px;color:var(--lime);font-size:.65rem}
+.fnode b{font-family:var(--f-title);font-size:1.05rem;color:var(--on-d);font-weight:600;grid-column:2;grid-row:2;align-self:start;line-height:1.3}
+.fn-n{grid-column:2;grid-row:1;align-self:end;color:var(--lime);font-size:.65rem}
 .fn-btn{grid-row:1/3;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.35);color:var(--on-d);background:rgba(255,255,255,.05);transition:transform .3s var(--ease),background .3s,box-shadow .3s,border-color .3s;position:relative}
 .fn-btn::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(255,255,255,.22);animation:ripple 3s ease-out infinite}
 @keyframes ripple{from{transform:scale(.85);opacity:1}to{transform:scale(1.25);opacity:0}}
@@ -431,7 +444,7 @@ fieldset.fld{border:0;padding:0;margin:0;min-width:0}
 /* ---------- Footer ---------- */
 .ftr{background:var(--navy-950);color:var(--on-dm);padding-top:64px;overflow:clip}
 .ftr-top{display:grid;gap:34px}
-.ftr-brand img{width:66px;height:auto;filter:brightness(0) invert(1)}
+.ftr-brand img{width:78px;height:auto;padding:6px;border-radius:14px;background:#fff}
 .ftr-brand p{margin-top:12px;font-family:var(--f-title);font-weight:600;color:var(--on-d)}
 .ftr nav,.ftr-con{display:flex;flex-direction:column;gap:8px;font-style:normal}
 .ftr .chip-mono{color:var(--lime);margin-bottom:6px}
@@ -491,9 +504,9 @@ fieldset.fld{border:0;padding:0;margin:0;min-width:0}
   .fig{grid-column:8/13;width:100%;max-width:540px;margin:0}
   .flow-list{flex-direction:row;align-items:flex-start;justify-content:space-between;padding:0}
   .fnode{display:flex;flex-direction:column;text-align:center;width:150px;gap:12px;align-items:center}
-  .fnode b{font-size:.92rem}
+  .fnode b{font-size:.92rem;align-self:auto}
   .fn-btn{width:84px;height:84px}
-  .fn-n{position:static}
+  .fn-n{position:static;align-self:auto}
   .fnode .fn-n{order:-1}
   .flink{flex:1;width:auto;height:84px;margin:0 -4px}
   .fl-line{width:100%;height:2px;background:repeating-linear-gradient(90deg,var(--lime) 0 6px,transparent 6px 16px);animation-name:dashH;transform-origin:0 50%}
