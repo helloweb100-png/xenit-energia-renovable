@@ -272,14 +272,24 @@
         <input class="calc-rng" id="bim" type="range" min="1000" max="15000" step="5" value="3745" aria-describedby="calcRes">
         <div class="calc-scale chip-mono" aria-hidden="true"><span>$1,000</span><span>$15,000</span></div>
         <div class="calc-res" id="calcRes" aria-live="polite">
-          <div><span class="chip-mono">Ahorro estimado por bimestre</span><b id="ahBim">$3,450</b></div>
-          <div><span class="chip-mono">Ahorro estimado al año</span><b id="ahAnio">$20,700</b></div>
+          <div class="cr-cmp">
+            <div class="cr-hoy"><span class="chip-mono">Lo que pagas hoy</span><b id="crHoy">$3,745</b><small>por bimestre</small></div>
+            <div class="cr-xenit"><span class="chip-mono">Lo que pagarías con XENIT</span><b id="crDespues">$295</b><small>por bimestre · caso tipo</small></div>
+          </div>
+          <div class="cr-save">
+            <p class="cr-pct"><b id="ahPct">92.1%</b><span>MENOS</span></p>
+            <div class="cr-ah">
+              <div><span class="chip-mono">Ahorro estimado por bimestre</span><b id="ahBim">$3,450</b></div>
+              <div><span class="chip-mono">Ahorro estimado al año</span><b id="ahAnio">$20,700</b></div>
+            </div>
+          </div>
         </div>
         <details class="calc-det">
           <summary><span>Ver cálculo</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
           <div class="calc-det-b">
             <p>Ahorro por bimestre = lo que pagas hoy − lo que pagarías con XENIT.</p>
             <p>Lo que pagarías con XENIT: <b>$295</b> por bimestre, como en el caso tipo.</p>
+            <p>Porcentaje de ahorro = ahorro por bimestre ÷ lo que pagas hoy.</p>
             <p class="calc-ex" id="calcEx">$3,745 − $295 = $3,450 por bimestre · $3,450 × 6 bimestres = $20,700 al año</p>
             <p>Supuestos: un sistema dimensionado con tu consumo real. No incluye la inversión ni la recuperación, que dependen de tu tarifa y de tu régimen fiscal. Es una estimación ilustrativa: tu propuesta real parte de la foto de tu recibo.</p>
           </div>
@@ -567,7 +577,43 @@
             <label class="opt"><input type="radio" name="tarifa" value="GDMTO–GDMTH"><span class="opt-c">GDMTO–GDMTH</span></label>
           </div>
         </fieldset>
-        <div class="fld"><label for="f-ciudad">Estado o ciudad <span>(opcional)</span></label><input id="f-ciudad" name="ciudad" type="text" autocomplete="address-level1" placeholder="Ej. Jalisco"></div>
+        <div class="fld"><label for="f-estado">Estado <span>(opcional)</span></label>
+          <select id="f-estado" name="estado" autocomplete="address-level1">
+            <option value="" selected>Selecciona tu estado</option>
+            <option value="Aguascalientes">Aguascalientes</option>
+            <option value="Baja California">Baja California</option>
+            <option value="Baja California Sur">Baja California Sur</option>
+            <option value="Campeche">Campeche</option>
+            <option value="Chiapas">Chiapas</option>
+            <option value="Chihuahua">Chihuahua</option>
+            <option value="Ciudad de México">Ciudad de México</option>
+            <option value="Coahuila">Coahuila</option>
+            <option value="Colima">Colima</option>
+            <option value="Durango">Durango</option>
+            <option value="Estado de México">Estado de México</option>
+            <option value="Guanajuato">Guanajuato</option>
+            <option value="Guerrero">Guerrero</option>
+            <option value="Hidalgo">Hidalgo</option>
+            <option value="Jalisco">Jalisco</option>
+            <option value="Michoacán">Michoacán</option>
+            <option value="Morelos">Morelos</option>
+            <option value="Nayarit">Nayarit</option>
+            <option value="Nuevo León">Nuevo León</option>
+            <option value="Oaxaca">Oaxaca</option>
+            <option value="Puebla">Puebla</option>
+            <option value="Querétaro">Querétaro</option>
+            <option value="Quintana Roo">Quintana Roo</option>
+            <option value="San Luis Potosí">San Luis Potosí</option>
+            <option value="Sinaloa">Sinaloa</option>
+            <option value="Sonora">Sonora</option>
+            <option value="Tabasco">Tabasco</option>
+            <option value="Tamaulipas">Tamaulipas</option>
+            <option value="Tlaxcala">Tlaxcala</option>
+            <option value="Veracruz">Veracruz</option>
+            <option value="Yucatán">Yucatán</option>
+            <option value="Zacatecas">Zacatecas</option>
+          </select>
+        </div>
         <div class="fld"><label for="f-msg">Mensaje <span>(opcional)</span></label><textarea id="f-msg" name="mensaje" rows="3" placeholder="Cuéntanos qué buscas"></textarea></div>
         <button class="btn btn-primary btn-lg btn-block mag" type="submit" id="fSend"><span>Quiero mi propuesta</span><svg class="ar" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         <p class="form-note">Se abrirá WhatsApp con tu mensaje listo. Adjunta ahí la foto de tu recibo de CFE.</p>
@@ -625,7 +671,7 @@
     <p class="ftr-legal">Las cifras de recuperación son estimadas y dependen de tu tarifa y régimen fiscal.</p>
     <p class="ftr-legal">© <span id="year">2026</span> XENIT Energía Renovable. Todos los derechos reservados.</p>
   </div>
-  <div class="big-word" id="bigWord" aria-hidden="true">XENIT</div>
+  <div class="big-word" id="bigWord"><img src="assets/logo.png" width="700" height="686" loading="lazy" alt="XENIT Energía Renovable (logotipo oficial)"></div>
 </footer>
 
 <!-- WhatsApp flotante -->

@@ -200,9 +200,25 @@ h1{font-size:clamp(2.4rem,8.6vw,6.6rem);line-height:.98;font-weight:800;letter-s
 .calc-now output{font-family:var(--f-title);font-weight:800;font-size:clamp(2.6rem,7vw,3.8rem);line-height:1;letter-spacing:-.04em;color:var(--ink)}
 .calc-rng{display:block;width:100%;height:44px;margin:14px 0 0;accent-color:var(--navy);cursor:pointer}
 .calc-scale{display:flex;justify-content:space-between;color:var(--blue);font-size:.64rem}
-.calc-res{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;padding-top:20px;border-top:1.5px dashed rgba(31,45,88,.2)}
+.calc-res{display:grid;gap:14px;margin-top:22px;padding-top:20px;border-top:1.5px dashed rgba(31,45,88,.2)}
 .calc-res .chip-mono{display:block;color:var(--blue);font-size:.62rem}
 .calc-res b{display:block;margin-top:6px;font-family:var(--f-title);font-weight:800;font-size:clamp(1.6rem,4.6vw,2.4rem);line-height:1.05;letter-spacing:-.03em;color:var(--ink)}
+.cr-cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cr-hoy,.cr-xenit{padding:14px 14px 16px;border-radius:18px}
+.cr-hoy{background:var(--bg2)}
+.cr-hoy b{font-size:clamp(1.35rem,4vw,2rem);color:var(--blue);text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:rgba(31,45,88,.35)}
+.cr-xenit{background:var(--navy-950);box-shadow:0 22px 40px -22px rgba(7,11,31,.8)}
+.calc-res .cr-xenit .chip-mono{color:var(--lime)}
+.cr-xenit b{font-size:clamp(2.2rem,6.4vw,3.2rem);color:#fff}
+.cr-cmp small{display:block;margin-top:6px;font-size:.78rem;line-height:1.35;color:#6b7391}
+.cr-xenit small{color:var(--on-dm)}
+.cr-save{padding:16px 16px 18px;border-radius:18px;background:var(--lime);color:var(--navy-950)}
+.cr-pct{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.calc-res .cr-pct b{margin:0;font-size:clamp(2.4rem,7.4vw,3.6rem);color:var(--navy-950)}
+.cr-pct span{font-family:var(--f-title);font-weight:800;font-size:clamp(1.3rem,3.6vw,1.8rem);letter-spacing:-.01em}
+.cr-ah{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;padding-top:12px;border-top:1.5px dashed rgba(7,11,31,.3)}
+.calc-res .cr-save .chip-mono{color:var(--navy-950)}
+.calc-res .cr-ah b{font-size:clamp(1.35rem,4vw,2rem);color:var(--navy-950)}
 .calc-det{margin-top:18px}
 .calc-det summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid rgba(31,45,88,.25);font-family:var(--f-title);font-weight:600;font-size:.9rem;color:var(--ink);cursor:pointer}
 .calc-det summary::-webkit-details-marker{display:none}
@@ -406,6 +422,7 @@ html:not(.js) .s-bruto{flex:1 1 55%}html:not(.js) .s-neto{flex:1 1 45%;padding:0
 .fld label span{text-transform:none;letter-spacing:0;color:#8a93b5}
 .fld input,.fld select,.fld textarea{width:100%;min-height:50px;padding:12px 16px;border-radius:14px;border:1.5px solid #d6dcec;background:#f9fbff;font:inherit;font-size:1rem;color:var(--ink);transition:border-color .25s,box-shadow .25s}
 .fld textarea{resize:vertical}
+.fld select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:46px;background:#f9fbff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F2D58' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center/18px 18px}
 .fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--lime-d);box-shadow:0 0 0 4px rgba(134,224,75,.3)}
 .fld.bad input,.fld.bad select{border-color:#c0392b}
 .err{color:#b3261e;font-size:.82rem;min-height:0}
@@ -442,7 +459,7 @@ fieldset.fld{border:0;padding:0;margin:0;min-width:0}
 .guia-n{font-size:.85rem;color:#6b7391}
 
 /* ---------- Footer ---------- */
-.ftr{background:var(--navy-950);color:var(--on-dm);padding-top:64px;overflow:clip}
+.ftr{background:var(--navy-950);color:var(--on-dm);padding-top:64px;padding-bottom:56px;overflow:clip}
 .ftr-top{display:grid;gap:34px}
 .ftr-brand img{width:78px;height:auto;padding:6px;border-radius:14px;background:#fff}
 .ftr-brand p{margin-top:12px;font-family:var(--f-title);font-weight:600;color:var(--on-d)}
@@ -453,10 +470,11 @@ fieldset.fld{border:0;padding:0;margin:0;min-width:0}
 .con-list a,.ftr nav a,.ftr-con a{display:flex;align-items:center;min-height:44px}
 .ftr-legal{margin-top:24px;font-size:.85rem}
 .ftr-legal+.ftr-legal{margin-top:6px}
-.big-word{margin-top:20px;font-family:var(--f-title);font-weight:800;font-size:clamp(5rem,24vw,22rem);line-height:.9;letter-spacing:-.04em;text-align:center;color:transparent;-webkit-text-stroke:1.5px var(--blue);background:linear-gradient(100deg,transparent 0 50%,#86E04B 50%,#FFB32B 100%) 0 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;white-space:nowrap;padding-bottom:.05em;user-select:none}
-.big-word.in{animation:fillWord 2s var(--ease) forwards,glowWord 5s linear 2s infinite}
-@keyframes fillWord{to{background-position:100% 0}}
-@keyframes glowWord{50%{filter:brightness(1.35)}}
+/* Cierre de página: logotipo oficial de XENIT, tal cual (sobre placa blanca, como en el encabezado) */
+.big-word{width:min(300px,64vw);margin:36px auto 0;padding:14px;border-radius:28px;background:#fff;box-shadow:0 30px 70px -30px rgba(0,0,0,.7)}
+.big-word img{width:100%;height:auto}
+.js .big-word{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .big-word.in{opacity:1;transform:none}
 
 /* ---------- WhatsApp flotante ---------- */
 .wa-float{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;padding-bottom:env(safe-area-inset-bottom)}
@@ -568,11 +586,6 @@ fieldset.fld{border:0;padding:0;margin:0;min-width:0}
 }
 @media (min-width:1100px){.sol-view{width:min(1180px,calc(100% - 140px))}}
 @media (min-width:1440px){.sol-view{width:min(1280px,calc(100% - 200px))}}
-
-/* ---------- Efectos de scroll CSS (solo decorativos, solo con soporte) ---------- */
-@supports (animation-timeline: view()){
-  .big-word{animation-timeline:auto}
-}
 
 /* ---------- Movimiento reducido ---------- */
 @media (prefers-reduced-motion:reduce){

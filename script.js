@@ -381,7 +381,11 @@
     const money = n => fmt.format(n).replace(/\s*MXN/, '');
     function upd() {
       const hoy = parseFloat(rng.value), bim = Math.max(0, hoy - DESPUES), anio = bim * BIMESTRES;
+      const pct = hoy > 0 ? bim / hoy * 100 : 0;
       $('#bimOut').textContent = money(hoy);
+      $('#crHoy').textContent = money(hoy);
+      $('#crDespues').textContent = money(DESPUES);
+      $('#ahPct').textContent = pct.toFixed(1) + '%';
       $('#ahBim').textContent = money(bim);
       $('#ahAnio').textContent = money(anio);
       $('#calcEx').textContent = money(hoy) + ' − ' + money(DESPUES) + ' = ' + money(bim) + ' por bimestre · ' + money(bim) + ' × ' + BIMESTRES + ' bimestres = ' + money(anio) + ' al año';
@@ -406,7 +410,7 @@
       });
       if (!ok) { first.focus(); return; }
       const extra = val('mensaje') ? ' ' + val('mensaje') : '';
-      const donde = val('ciudad') ? ' Ubicación: ' + val('ciudad') + '.' : '';
+      const donde = val('estado') ? ' Ubicación: ' + val('estado') + '.' : '';
       const msg = 'Hola XENIT, soy ' + val('nombre') + '. Busco energía renovable para ' + val('tipo').toLowerCase() + '. Mi tarifa: ' + val('tarifa') + '.' + donde + extra + ' Les mando la foto de mi recibo de CFE por aquí.';
       if (!WHATSAPP_NUMBER) { $('#formAlt').hidden = false; return; }
       window.open(waUrl(msg), '_blank', 'noopener');
@@ -455,7 +459,8 @@
     /* Hero */
     if (y < vh * 1.3) {
       if (sun) sun.style.setProperty('--s', (1 + clamp(y / vh, 0, 1) * .25).toFixed(3));
-      if (heroCopy && !reduce) { heroCopy.style.setProperty('--sy', (-y * .22).toFixed(1) + 'px'); heroCopy.style.setProperty('--so', clamp(1 - y / (vh * .9), 0, 1).toFixed(2)); }
+      /* El texto del hero ya no se desvanece al bajar: se mantiene siempre legible */
+      if (heroCopy && !reduce) { heroCopy.style.setProperty('--sy', (-y * .22).toFixed(1) + 'px'); }
     }
     /* 03 Ingeniería: foto que se expande */
     if (ingS && ingImg && !reduce) {
